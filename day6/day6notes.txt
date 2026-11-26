@@ -1,0 +1,987 @@
+# DAY 6 - C PROGRAMMING NOTES
+## Topic: Arrays
+
+**Preparation:** Thoughtworks STEP Interview  
+**Level:** Beginner to Interview Level
+
+---
+
+# 1. INTRODUCTION TO ARRAYS
+
+### What is an array?
+
+An array is a collection of elements of the same data type stored under a single variable name.
+
+Instead of declaring multiple variables, we can store multiple values using an array.
+
+Example without an array:
+
+```c
+int a = 10;
+int b = 20;
+int c = 30;
+```
+
+Using an array:
+
+```c
+int arr[3] = {10, 20, 30};
+```
+
+### Array declaration
+
+```c
+data_type array_name[size];
+```
+
+Example:
+
+```c
+int arr[5];
+```
+
+### Array initialization
+
+```c
+int arr[5] = {10, 20, 30, 40, 50};
+```
+
+### Important points
+
+- An array stores elements of the same data type.
+- Array elements are stored in contiguous memory locations.
+- Array indexing starts from 0.
+- The last index is always size - 1.
+- Array elements can be accessed using their index.
+
+---
+
+# 2. ARRAY INDEXING
+
+Every element in an array has an index.
+
+Example:
+
+```c
+int arr[5] = {10, 20, 30, 40, 50};
+```
+
+| Index | Element |
+|---|---|
+| 0 | 10 |
+| 1 | 20 |
+| 2 | 30 |
+| 3 | 40 |
+| 4 | 50 |
+
+Accessing elements:
+
+```c
+printf("%d", arr[0]);  // 10
+printf("%d", arr[3]);  // 40
+```
+
+Important:
+
+- First index = 0
+- Last index = n - 1
+- Accessing an index outside the array is an out-of-bounds access and causes undefined behaviour.
+
+---
+
+# 3. ARRAY TRAVERSAL
+
+### What is array traversal?
+
+Array traversal means accessing every element of an array one by one.
+
+We generally use a for loop.
+
+### Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int arr[5] = {10, 20, 30, 40, 50};
+
+    for(int i = 0; i < 5; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+10 20 30 40 50
+```
+
+### Dry Run
+
+| i | arr[i] | Output |
+|---|---|---|
+| 0 | 10 | 10 |
+| 1 | 20 | 20 |
+| 2 | 30 | 30 |
+| 3 | 40 | 40 |
+| 4 | 50 | 50 |
+
+The loop stops when i becomes 5 because the condition is:
+
+```c
+i < 5
+```
+
+---
+
+# 4. FINDING THE LARGEST ELEMENT
+
+### Logic
+
+1. Assume the first element is the largest.
+2. Store it in a variable called max.
+3. Traverse the remaining elements.
+4. Compare every element with max.
+5. If the current element is greater, update max.
+6. Print max.
+
+### Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int arr[5] = {12, 45, 23, 67, 34};
+
+    int max = arr[0];
+
+    for(int i = 1; i < 5; i++)
+    {
+        if(arr[i] > max)
+        {
+            max = arr[i];
+        }
+    }
+
+    printf("Largest = %d", max);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Largest = 67
+```
+
+### Dry Run
+
+Initial value:
+
+```text
+max = 12
+```
+
+| i | arr[i] | Condition | max |
+|---|---|---|---|
+| 1 | 45 | 45 > 12 | 45 |
+| 2 | 23 | 23 > 45? No | 45 |
+| 3 | 67 | 67 > 45 | 67 |
+| 4 | 34 | 34 > 67? No | 67 |
+
+Final answer = 67.
+
+### Why do we use max = arr[0]?
+
+We initialize max with the first element because the array may contain negative numbers.
+
+Example:
+
+```c
+int arr[3] = {-10, -5, -20};
+```
+
+If we initialize max = 0, none of the elements will be greater than zero.
+
+The program will incorrectly return 0.
+
+Instead:
+
+```c
+int max = arr[0];
+```
+
+This gives max = -10 initially.
+
+The loop then correctly updates it to -5.
+
+**Remember:** Initialize max with an actual array element, not an assumed value like zero.
+
+---
+
+# 5. FINDING THE SMALLEST ELEMENT
+
+### Logic
+
+1. Assume the first element is the smallest.
+2. Store it in min.
+3. Traverse the remaining elements.
+4. Compare each element with min.
+5. If the current element is smaller, update min.
+6. Print min.
+
+### Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int arr[5] = {12, 45, 23, 67, 34};
+
+    int min = arr[0];
+
+    for(int i = 1; i < 5; i++)
+    {
+        if(arr[i] < min)
+        {
+            min = arr[i];
+        }
+    }
+
+    printf("Smallest = %d", min);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Smallest = 12
+```
+
+### Important condition
+
+For largest:
+
+```c
+if(arr[i] > max)
+```
+
+For smallest:
+
+```c
+if(arr[i] < min)
+```
+
+The logic is the same. Only the comparison changes.
+
+---
+
+# 6. FINDING THE SECOND-LARGEST DISTINCT ELEMENT
+
+### What is the second-largest distinct element?
+
+Consider:
+
+```c
+int arr[6] = {10, 20, 40, 40, 30, 20};
+```
+
+Distinct elements:
+
+```text
+10, 20, 30, 40
+```
+
+Largest = 40
+
+Second largest = 30
+
+We ignore duplicate values.
+
+### Variables used
+
+```c
+int max;
+int second;
+```
+
+- max stores the largest element.
+- second stores the second-largest distinct element.
+
+### Initialization
+
+```c
+int max = INT_MIN;
+int second = INT_MIN;
+```
+
+We use:
+
+```c
+#include <limits.h>
+```
+
+INT_MIN represents the smallest possible value of an int.
+
+It helps us handle arrays containing negative numbers.
+
+### Logic
+
+1. Traverse the array.
+2. If the current element is greater than max:
+   - Move the old max into second.
+   - Update max with the current element.
+3. Otherwise, check if the current element is:
+   - Smaller than max.
+   - Greater than second.
+4. If both conditions are true, update second.
+5. Print second.
+
+### Important conditions
+
+Condition 1:
+
+```c
+if(arr[i] > max)
+{
+    second = max;
+    max = arr[i];
+}
+```
+
+A new largest element is found.
+
+The previous largest becomes the second largest.
+
+Condition 2:
+
+```c
+else if(arr[i] < max && arr[i] > second)
+{
+    second = arr[i];
+}
+```
+
+The current element is smaller than max but greater than second.
+
+Therefore, it becomes the new second-largest element.
+
+Why use arr[i] < max?
+
+To ignore duplicate occurrences of the largest element.
+
+### Complete Program
+
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int main()
+{
+    int arr[6] = {10, 20, 40, 40, 30, 20};
+
+    int max = INT_MIN;
+    int second = INT_MIN;
+
+    for(int i = 0; i < 6; i++)
+    {
+        if(arr[i] > max)
+        {
+            second = max;
+            max = arr[i];
+        }
+        else if(arr[i] < max && arr[i] > second)
+        {
+            second = arr[i];
+        }
+    }
+
+    if(second == INT_MIN)
+    {
+        printf("No second-largest distinct element");
+    }
+    else
+    {
+        printf("Second largest = %d", second);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Second largest = 30
+```
+
+### Dry Run
+
+Array:
+
+```text
+10, 20, 40, 40, 30, 20
+```
+
+Initially:
+
+```text
+max = INT_MIN
+second = INT_MIN
+```
+
+| i | arr[i] | max | second |
+|---|---|---|---|
+| 0 | 10 | 10 | INT_MIN |
+| 1 | 20 | 20 | 10 |
+| 2 | 40 | 40 | 20 |
+| 3 | 40 | 40 | 20 |
+| 4 | 30 | 40 | 30 |
+| 5 | 20 | 40 | 30 |
+
+Final:
+
+```text
+max = 40
+second = 30
+```
+
+### Important interview points
+
+- We need two variables to maintain the largest and second-largest values.
+- We use distinct values, so duplicates must be ignored.
+- If all elements are equal, there is no second-largest distinct element.
+- If the array contains only one distinct value, there is no second-largest element.
+
+Note: A fully robust implementation can use a separate boolean flag to track whether a second-largest value exists, rather than relying on INT_MIN as a sentinel, because INT_MIN itself can occur in an array.
+
+---
+
+# 7. COUNTING DUPLICATE ELEMENTS
+
+### What are duplicate elements?
+
+Duplicate elements are values that occur more than once in an array.
+
+Example:
+
+```c
+int arr[6] = {21, 2, 14, 14, 5, 2};
+```
+
+Here:
+
+- 2 appears twice.
+- 14 appears twice.
+
+Expected output:
+
+```text
+2 appears 2 times
+14 appears 2 times
+```
+
+### Variables used
+
+```c
+int visited = 0;
+int count = 0;
+```
+
+**visited:**
+
+Checks whether the current element has already appeared before.
+
+- visited = 0 means not visited.
+- visited = 1 means already visited.
+
+**count:**
+
+Counts how many times the current element appears in the array.
+
+### Why do we need nested loops?
+
+We use three loops for different purposes.
+
+1. Outer loop: Selects each element.
+2. First inner loop: Checks whether the element appeared earlier.
+3. Second inner loop: Counts the total occurrences of that element.
+
+### Step 1: Outer loop
+
+```c
+for(int i = 0; i < 6; i++)
+{
+    int visited = 0;
+}
+```
+
+The outer loop selects every element one by one.
+
+We initialize visited to zero for every new element.
+
+### Step 2: Check previous elements
+
+```c
+for(int j = 0; j < i; j++)
+{
+    if(arr[i] == arr[j])
+    {
+        visited = 1;
+        break;
+    }
+}
+```
+
+This checks whether the current element appeared earlier.
+
+Why j < i?
+
+Because we only need to check the elements before the current index.
+
+If the element is already present:
+
+```c
+visited = 1;
+```
+
+The break statement stops the inner loop.
+
+### Step 3: Count occurrences
+
+```c
+if(visited == 0)
+{
+    int count = 0;
+
+    for(int j = 0; j < 6; j++)
+    {
+        if(arr[i] == arr[j])
+        {
+            count++;
+        }
+    }
+}
+```
+
+If the element has not appeared before, we count its occurrences in the entire array.
+
+Every time a matching element is found:
+
+```c
+count++;
+```
+
+### Step 4: Print duplicates
+
+```c
+if(count > 1)
+{
+    printf("%d appears %d times\n", arr[i], count);
+}
+```
+
+If count is greater than 1, the element is a duplicate.
+
+### Complete Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int arr[6] = {21, 2, 14, 14, 5, 2};
+
+    for(int i = 0; i < 6; i++)
+    {
+        int visited = 0;
+
+        for(int j = 0; j < i; j++)
+        {
+            if(arr[i] == arr[j])
+            {
+                visited = 1;
+                break;
+            }
+        }
+
+        if(visited == 0)
+        {
+            int count = 0;
+
+            for(int j = 0; j < 6; j++)
+            {
+                if(arr[i] == arr[j])
+                {
+                    count++;
+                }
+            }
+
+            if(count > 1)
+            {
+                printf("%d appears %d times\n", arr[i], count);
+            }
+        }
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+2 appears 2 times
+14 appears 2 times
+```
+
+### Dry Run
+
+Array:
+
+```text
+21, 2, 14, 14, 5, 2
+```
+
+| i | Current element | Visited before? | Count | Action |
+|---|---|---|---|---|
+| 0 | 21 | No | 1 | Skip |
+| 1 | 2 | No | 2 | Print 2 |
+| 2 | 14 | No | 2 | Print 14 |
+| 3 | 14 | Yes | Not checked | Skip |
+| 4 | 5 | No | 1 | Skip |
+| 5 | 2 | Yes | Not checked | Skip |
+
+### Why do we use visited?
+
+Without visited, the program may print the same duplicate value multiple times.
+
+For example, 14 appears at index 2 and index 3.
+
+We only want to print it once.
+
+The visited variable prevents repeated printing.
+
+### Why do we use break?
+
+Once we find that the current element appeared earlier, there is no need to continue checking previous elements.
+
+Break immediately exits the inner loop.
+
+---
+
+# 8. FINDING UNIQUE ELEMENTS
+
+### What are unique elements?
+
+Unique elements are values that appear exactly once in an array.
+
+Example:
+
+```c
+int arr[6] = {21, 2, 14, 14, 5, 2};
+```
+
+Unique elements:
+
+```text
+21, 5
+```
+
+### Logic
+
+1. Traverse every element.
+2. Initialize count = 0.
+3. Compare the current element with every array element.
+4. Increase count whenever a match is found.
+5. If count == 1, print the element.
+
+### Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int arr[6] = {21, 2, 14, 14, 5, 2};
+
+    for(int i = 0; i < 6; i++)
+    {
+        int count = 0;
+
+        for(int j = 0; j < 6; j++)
+        {
+            if(arr[i] == arr[j])
+            {
+                count++;
+            }
+        }
+
+        if(count == 1)
+        {
+            printf("%d ", arr[i]);
+        }
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+21 5
+```
+
+### Important condition
+
+For duplicate elements:
+
+```c
+if(count > 1)
+```
+
+For unique elements:
+
+```c
+if(count == 1)
+```
+
+---
+
+# 9. COMPARISON OF IMPORTANT ARRAY CONCEPTS
+
+| Problem | Main variables | Important condition |
+|---|---|---|
+| Largest element | max | arr[i] > max |
+| Smallest element | min | arr[i] < min |
+| Second largest | max, second | arr[i] < max && arr[i] > second |
+| Duplicate counting | visited, count | count > 1 |
+| Unique elements | count | count == 1 |
+
+---
+
+# 10. IMPORTANT C CONCEPTS USED
+
+### 1. for loop
+
+Used to repeat a block of code.
+
+```c
+for(int i = 0; i < 5; i++)
+{
+    printf("%d", i);
+}
+```
+
+### 2. if condition
+
+Executes code when a condition is true.
+
+```c
+if(a > b)
+{
+    printf("A is greater");
+}
+```
+
+### 3. else if
+
+Checks another condition when the previous if condition is false.
+
+```c
+if(a > b)
+{
+    printf("A");
+}
+else if(b > a)
+{
+    printf("B");
+}
+```
+
+### 4. break
+
+Immediately terminates the current loop.
+
+```c
+if(arr[i] == arr[j])
+{
+    break;
+}
+```
+
+### 5. Increment operator
+
+Increases a variable by 1.
+
+```c
+count++;
+```
+
+Equivalent to:
+
+```c
+count = count + 1;
+```
+
+### 6. Logical AND operator
+
+```c
+&&
+```
+
+Both conditions must be true.
+
+Example:
+
+```c
+if(a > b && a > c)
+```
+
+### 7. INT_MIN
+
+Represents the minimum value of an integer type.
+
+Header file:
+
+```c
+#include <limits.h>
+```
+
+---
+
+# 11. INTERVIEW QUESTIONS
+
+### Basic Questions
+
+1. What is an array?
+2. Why does array indexing start from zero in C?
+3. What is array traversal?
+4. What is the difference between array declaration and initialization?
+5. What happens if we access an invalid array index?
+
+### Logic-Based Questions
+
+1. Why do we initialize max with arr[0]?
+2. Why do we use two variables to find the second-largest element?
+3. Why do we use arr[i] < max in the second-largest program?
+4. What is the purpose of the visited variable?
+5. Why do we use break in duplicate counting?
+6. What is the difference between duplicate and unique elements?
+7. Why do we use nested loops in frequency counting?
+
+### Twisted Questions
+
+1. Find the second-largest element when all values are negative.
+2. Find the second-largest distinct element when the largest occurs multiple times.
+3. What happens if all elements are equal?
+4. Find duplicates in an array containing only one repeated element.
+5. Find unique elements when every element is repeated except one.
+6. What is the output when the array contains only one element?
+
+---
+
+# 12. PRACTICE PROGRAMS
+
+Try solving these independently.
+
+**Level 1: Basic**
+
+1. Find the sum of all array elements.
+2. Find the average of array elements.
+3. Find the largest and smallest elements.
+4. Count even and odd numbers in an array.
+
+**Level 2: Intermediate**
+
+5. Find the second-largest distinct element.
+6. Find the second-smallest distinct element.
+7. Count the frequency of every element.
+8. Print all duplicate elements.
+9. Print all unique elements.
+
+**Level 3: Interview Practice**
+
+10. Find the missing number in an array containing numbers from 1 to n.
+11. Reverse an array without using another array.
+12. Move all zeros to the end of an array.
+13. Find a pair of elements whose sum equals a given number.
+14. Remove duplicate elements from an array.
+
+
+# 13. QUICK REVISION CHEAT SHEET
+
+**Largest:**
+int max = arr[0];
+
+for(int i = 1; i < n; i++)
+{
+    if(arr[i] > max)
+        max = arr[i];
+}
+
+**Smallest:**
+int min = arr[0];
+
+for(int i = 1; i < n; i++)
+{
+    if(arr[i] < min)
+        min = arr[i];
+}
+
+
+**Second largest:**
+if(arr[i] > max)
+{
+    second = max;
+    max = arr[i];
+}
+else if(arr[i] < max && arr[i] > second)
+{
+    second = arr[i];
+}
+
+
+**Count duplicates:**
+if(count > 1)
+{
+    printf("%d", arr[i]);
+}
+
+
+**Find unique elements:**
+
+if(count == 1)
+{
+    printf("%d", arr[i]);
+}
+
+# DAY 6 REVISION CHECKLIST
+
+- [ ] Understand array declaration and initialization.
+- [ ] Understand array indexing.
+- [ ] Understand array traversal.
+- [ ] Write the largest element program.
+- [ ] Write the smallest element program.
+- [ ] Understand max = arr[0].
+- [ ] Write the second-largest distinct element program.
+- [ ] Understand INT_MIN.
+- [ ] Understand visited and count.
+- [ ] Write the duplicate-counting program.
+- [ ] Write the unique-elements program.
+- [ ] Practise at least 5 interview questions.
+
+**Final Goal:** Be able to write these programs from scratch, perform a dry run, and explain the logic without looking at the notes.
+
+Remember: Understanding the logic is more important than memorizing the code.
