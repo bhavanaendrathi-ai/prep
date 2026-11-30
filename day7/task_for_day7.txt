@@ -1,0 +1,321 @@
+# Twisted Number Patterns in C
+
+## 1. What are Twisted Number Patterns?
+
+Twisted number patterns are patterns in which numbers follow a particular mathematical rule.
+
+Unlike normal patterns, these patterns may involve:
+- Continuous numbers
+- Multiplication
+- Addition
+- Subtraction
+- Increasing or decreasing sequences
+
+The main task is to identify the mathematical relationship between the numbers.
+
+---
+
+## 2. Pattern 1: Continuous Number Triangle
+
+### Output
+
+```text
+1
+2 3
+4 5 6
+7 8 9 10
+```
+
+### Logic
+
+- Row 1 contains 1 number.
+- Row 2 contains 2 numbers.
+- Row 3 contains 3 numbers.
+- Row 4 contains 4 numbers.
+- Numbers continue from the previous row.
+
+We use an extra variable `num` to store the current number.
+
+### C Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int i, j, num = 1;
+
+    for(i = 1; i <= 4; i++)
+    {
+        for(j = 1; j <= i; j++)
+        {
+            printf("%d ", num);
+            num++;
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
+
+### Dry Run
+
+Initially, `num = 1`.
+
+| Row | Numbers printed | num after row |
+|---|---|---|
+| 1 | 1 | 2 |
+| 2 | 2 3 | 4 |
+| 3 | 4 5 6 | 7 |
+| 4 | 7 8 9 10 | 11 |
+
+### Important Concept
+
+`num++` increases the value of num by 1.
+
+We declare `num` outside both loops because we want its value to continue across rows.
+
+---
+
+## 3. Pattern 2: Multiplication Triangle
+
+### Output
+
+```text
+1
+2 4
+3 6 9
+4 8 12 16
+```
+
+### Logic
+
+Each number is obtained by multiplying the row number and column number.
+
+Formula:
+
+```text
+Number = i * j
+```
+
+Here:
+- `i` represents the row number.
+- `j` represents the column number.
+
+### C Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for(i = 1; i <= 4; i++)
+    {
+        for(j = 1; j <= i; j++)
+        {
+            printf("%d ", i * j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
+
+### Dry Run
+
+For row 3, `i = 3`.
+
+| i | j | i * j | Output |
+|---|---|---|---|
+| 3 | 1 | 3 * 1 | 3 |
+| 3 | 2 | 3 * 2 | 6 |
+| 3 | 3 | 3 * 3 | 9 |
+
+Output of row 3:
+
+```text
+3 6 9
+```
+
+---
+
+## 4. Pattern 3: Reverse Continuous Number Triangle
+
+### Output
+
+```text
+10 9 8 7
+6 5 4
+3 2
+1
+```
+
+### Logic
+
+- Start with 10.
+- Print the current number.
+- Decrease the number after every print.
+- Each row contains one number less than the previous row.
+
+### C Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int i, j, num = 10;
+
+    for(i = 4; i >= 1; i--)
+    {
+        for(j = 1; j <= i; j++)
+        {
+            printf("%d ", num);
+            num--;
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
+
+### Dry Run
+
+Initially, `num = 10`.
+
+| Row | Numbers printed | num after row |
+|---|---|---|
+| 1 | 10 9 8 7 | 6 |
+| 2 | 6 5 4 | 3 |
+| 3 | 3 2 | 1 |
+| 4 | 1 | 0 |
+
+### Important Concept
+
+`num--` decreases the value of num by 1.
+
+---
+
+## 5. Important Operators Used
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `++` | Increment by 1 | `num++` |
+| `--` | Decrement by 1 | `num--` |
+| `*` | Multiplication | `i * j` |
+| `+` | Addition | `i + j` |
+| `%` | Modulus (remainder) | `i % 2` |
+
+---
+
+## 6. Important Pattern Logic
+
+| Pattern type | Logic |
+|---|---|
+| Continuous increasing | `num++` |
+| Continuous decreasing | `num--` |
+| Multiplication pattern | `i * j` |
+| Addition pattern | `i + j` |
+| Alternating pattern | `(i + j) % 2` |
+| Decreasing elements | `j <= n - i + 1` |
+
+---
+
+## 7. Important Concepts to Remember
+
+1. Outer loop controls the number of rows.
+2. Inner loop controls the number of elements in each row.
+3. `printf("\n")` moves to the next row.
+4. An extra variable such as `num` can maintain a continuous sequence.
+5. The mathematical formula determines which number gets printed.
+6. Variables declared outside the loops retain their updated values between iterations.
+
+---
+
+## 8. Interview Tips
+
+When solving a pattern question:
+
+1. Observe the given output carefully.
+2. Identify the number of rows.
+3. Count the elements in each row.
+4. Identify how the numbers change.
+5. Find the mathematical relationship.
+6. Decide the outer and inner loop conditions.
+7. Write the program.
+8. Perform a dry run to verify the output.
+
+**Remember:**
+
+- Shape is controlled by loops.
+- Values are controlled by mathematical expressions and conditions.
+
+---
+
+## 9. Practice Questions
+
+### Question 1
+
+Print:
+
+```text
+1
+2 3
+4 5 6
+7 8 9 10
+```
+
+### Question 2
+
+Print:
+
+```text
+1
+2 4
+3 6 9
+4 8 12 16
+```
+
+### Question 3
+
+Print:
+
+```text
+5
+4 4
+3 3 3
+2 2 2 2
+1 1 1 1 1
+```
+
+### Question 4
+
+Print:
+
+```text
+1
+3 5
+7 9 11
+13 15 17 19
+```
+
+### Question 5
+
+Print:
+
+```text
+10 9 8 7
+6 5 4
+3 2
+1
+```
+
+**Goal:** Try solving all five questions without looking at the programs above.
