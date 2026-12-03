@@ -122,6 +122,15 @@ int main(){
     return 0;
 }
 
+
+//right rotation of an array by d places
+#include <stdio.h>
+
+int main()
+{
+    
+}
+
 //move the all zero to the end of an array
 #include <stdio.h>
 
